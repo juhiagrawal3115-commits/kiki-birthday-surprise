@@ -115,9 +115,10 @@ button:hover {
   color: #d7e5ff;
 }
   #memories {
+  display: none;
   margin-top: 65px;
   padding-bottom: 50px;
-}
+  }
 
 .memory-card {
   background: rgba(35, 53, 96, 0.65);
@@ -259,6 +260,7 @@ function unlock() {
   if (password === "0310") {
     document.getElementById("lockScreen").classList.add("hidden");
     document.getElementById("birthdayWorld").classList.remove("hidden");
+    document.getElementById("memories").style.display = "block";
   } else {
     document.getElementById("error").textContent = "Wrong secret code 💙";
   }
