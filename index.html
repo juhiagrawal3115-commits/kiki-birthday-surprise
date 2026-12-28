@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,16 +8,16 @@
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #1b3159, #08152f 65%, #030916);
-  color: #e4eaff;
   font-family: Georgia, serif;
+  color: #fff;
+  background: radial-gradient(circle at top, #172b59, #050817 75%);
+  text-align: center;
   overflow-x: hidden;
 }
 
@@ -26,269 +25,192 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.star {
-  position: absolute;
-  color: #dce7ff;
-  animation: twinkle 3s infinite ease-in-out;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#9ecbff 1px, transparent 1px);
+  background-size: 65px 65px, 95px 95px;
+  background-position: 0 0, 30px 40px;
+  opacity: .55;
+  animation: twinkle 4s infinite alternate;
 }
 
 @keyframes twinkle {
-  0%,100% {opacity:.2; transform:scale(.8);}
-  50% {opacity:1; transform:scale(1.3);}
+  from { opacity: .25; }
+  to { opacity: .7; }
 }
 
 .container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 20px;
   position: relative;
   z-index: 1;
-}
-
-.eyebrow {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #9eb8e8;
-  margin-bottom: 25px;
+  width: 90%;
+  max-width: 600px;
+  margin: auto;
+  padding: 90px 10px 50px;
 }
 
 h1 {
-  font-size: clamp(42px, 11vw, 76px);
-  line-height: 1.15;
-  font-weight: normal;
-  color: #e5eaff;
-  text-shadow: 0 0 25px #789bdc80;
+  font-size: 2.2rem;
+  color: #d7e5ff;
 }
 
-.subtitle {
-  font-family: Arial, sans-serif;
-  font-size: 15px;
+p {
   line-height: 1.8;
-  color: #bdcbe5;
-  margin: 22px 0 35px;
 }
 
-.heart {
-  font-size: 35px;
-  animation: pulse 2s infinite;
-  margin-bottom: 20px;
-}
-
-@keyframes pulse {
-  50% {transform:scale(1.15);}
+input {
+  padding: 13px;
+  width: 190px;
+  border: 1px solid #8ba9e8;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 18px;
+  background: #101d3b;
+  color: white;
+  outline: none;
 }
 
 button {
-  background: linear-gradient(135deg,#d9e5ff,#8faee8);
-  color: #08152f;
-  border: none;
+  display: block;
+  margin: 20px auto;
+  padding: 13px 25px;
+  border: 1px solid #a9c4ff;
   border-radius: 30px;
-  padding: 15px 25px;
-  font-size: 14px;
-  font-weight: bold;
+  background: #263e70;
+  color: white;
+  font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 0 25px #8faee866;
-  margin: 8px;
 }
 
-.section {
-  position: relative;
-  z-index: 1;
-  padding: 70px 20px;
-  text-align: center;
-  max-width: 600px;
-  margin: auto;
+button:hover {
+  background: #38558e;
 }
 
-.section h2 {
-  color: #d8e5ff;
-  font-size: 30px;
-  font-weight: normal;
-  margin-bottom: 18px;
-}
-
-.section p {
-  font-family: Arial, sans-serif;
-  color: #c7d5ee;
-  line-height: 1.8;
-  font-size: 14px;
+.hidden {
+  display: none;
 }
 
 .envelope {
-  width: 190px;
-  height: 125px;
-  background: #243e68;
-  border: 1px solid #a8c4f5;
-  border-radius: 5px;
-  margin: 35px auto 25px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 45px;
-  box-shadow: 0 0 30px #7a9bdb40;
+  font-size: 75px;
   cursor: pointer;
-  transition: .4s;
+  margin: 30px 0;
+  animation: float 2s infinite ease-in-out;
 }
 
-.envelope:active {
-  transform: scale(.95);
+@keyframes float {
+  50% { transform: translateY(-10px); }
 }
 
 .letter {
-  display: none;
-  background: #e8e7e0;
-  color: #192b49;
-  padding: 28px 22px;
-  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+  border: 1px solid #829fd9;
+  border-radius: 18px;
+  background: rgba(20, 36, 75, .8);
   text-align: left;
   line-height: 1.9;
-  font-size: 15px;
-  margin: 25px auto;
-  box-shadow: 0 0 30px #0005;
-  animation: appear .8s ease;
 }
 
-.letter h3 {
+.letter h2 {
   text-align: center;
-  margin-bottom: 20px;
-  font-size: 23px;
-}
-
-.letter p {
-  color: #263957;
-  margin-bottom: 15px;
-  font-family: Georgia, serif;
-}
-
-@keyframes appear {
-  from {opacity:0; transform:translateY(15px);}
-  to {opacity:1; transform:translateY(0);}
-}
-
-.footer {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  color: #8199c2;
-  letter-spacing: 2px;
-  margin-top: 40px;
+  color: #d7e5ff;
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
+<div class="stars"></div>
 
-<main class="container">
+<div class="container">
 
-  <div class="eyebrow">A SPECIAL LITTLE SURPRISE</div>
-  <div class="heart">💙</div>
+  <!-- PASSWORD SCREEN -->
+  <section id="lockScreen">
+    <h1>A Little World For Kiki 💙</h1>
+    <p>A little universe made just for you...</p>
+    <p>But first, a little secret needs to be unlocked. 🔐</p>
 
-  <h1>A Little World<br>For Kiki</h1>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter the secret code"
+      maxlength="4"
+      inputmode="numeric"
+    >
 
-  <p class="subtitle">
-    A little universe made just for you..
-  </p>
+    <button onclick="unlock()">Unlock Your World ✨</button>
+    <p id="error"></p>
+  </section>
 
-  <button onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">
-    Enter Your Little World ✨
-  </button>
+  <!-- BIRTHDAY WORLD -->
+  <section id="birthdayWorld" class="hidden">
 
-  <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+    <h1>A Little Something For You 💌</h1>
+    <p>Some words, specially saved for you...</p>
 
-</main>
+    <div class="envelope" onclick="openLetter()">💌</div>
 
-<section class="section" id="letterSection">
+    <p>Tap the little envelope to open your letter.</p>
 
-  <h2>A Little Something For You 💌</h2>
+    <div id="letter" class="letter hidden">
+      <h2>To My Kiki 💙</h2>
 
-  <p>
-    Hey, birthday boy! I have a thousand things to tell you...
-  </p>
+      <p>Hey Kiki,</p>
 
-  <div class="envelope" onclick="openLetter()">
-    💌
-  </div>
+      <p>
+        If you're reading this, it means you've finally entered
+        your little world. A tiny corner of the internet made
+        with lots of love and a little bit of craziness.
+      </p>
 
-  <p>Tap the envelope to open your letter ✨</p>
+      <p>
+        I wanted to make something different for you.
+        Something you could open and revisit whenever you want.
+        Every little detail here has a reason behind it.
+      </p>
 
-  <div class="letter" id="letter">
+      <p>
+        Thank you for being a special part of my life.
+        I hope life brings you endless happiness, beautiful
+        memories and all the success you deserve.
+      </p>
 
-    <h3>Hey, Kiki! ❣️</h3>
+      <p>
+        No matter how many miles are between us,
+        I'm glad we have our little world. ✨
+      </p>
 
-    <p>
-      First of all, HAPPY BIRTHDAYYYYY!
-    </p>
+      <p>With lots of love,</p>
+      <p><strong>Your Juju 💗</strong></p>
+    </div>
 
-    <p>
-      I hope your day is filled with happiness,
-      laughter, surprises and all the little things
-      that make you smile.
-    </p>
+  </section>
 
-    <p>
-      I have so many things to say, so many silly
-      conversations to remember and so many wishes
-      for your coming years.
-    </p>
-
-    <p>
-      Thank you for all the laughs, the random talks,
-      the cute moments and even our silly arguments.
-      Every little moment has its own place in
-      this collection of memories.
-    </p>
-
-    <p>
-      Keep smiling, keep growing and never stop
-      being the wonderful person you are.
-    </p>
-
-    <p>
-      Here's to more birthdays, more memories
-      and countless reasons to celebrate you! 💙
-    </p>
-
-    <p style="text-align:right; margin-top:25px;">
-      With lots of love,<br>
-      Your Juju ❣️
-    </p>
-
-  </div>
-
-</section>
+</div>
 
 <script>
-const starBox = document.getElementById("stars");
+function unlock() {
+  const entered = document.getElementById("password").value;
+  const error = document.getElementById("error");
 
-for(let i=0;i<45;i++){
-  const star=document.createElement("span");
-  star.className="star";
-  star.textContent="✦";
-  star.style.left=Math.random()*100+"%";
-  star.style.top=Math.random()*100+"%";
-  star.style.fontSize=(8+Math.random()*12)+"px";
-  star.style.animationDelay=Math.random()*3+"s";
-  starBox.appendChild(star);
+  if (entered === "0310") {
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("birthdayWorld").classList.remove("hidden");
+  } else {
+    error.textContent = "Oops! That's not the secret code. Try again 💙";
+  }
 }
 
-function openLetter(){
-  const letter=document.getElementById("letter");
-  letter.style.display="block";
-  letter.scrollIntoView({behavior:"smooth",block:"center"});
+function openLetter() {
+  document.getElementById("letter").classList.toggle("hidden");
 }
 </script>
 
 </body>
 </html>
 
+
+
+
   
+
+    
