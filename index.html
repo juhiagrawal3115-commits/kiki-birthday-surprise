@@ -252,14 +252,25 @@ button:hover {
   </section>
 
 </div>
+<script>
+function unlock() {
+  const password = document.getElementById("password").value;
 
-  <script>
+  if (password === "0310") {
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("birthdayWorld").classList.remove("hidden");
+  } else {
+    document.getElementById("error").textContent = "Wrong secret code 💙";
+  }
+}
+
 function openLetter() {
   document.getElementById("letter").classList.toggle("hidden");
 }
 </script>
 </body>
 </html>
+  
 
 
 
