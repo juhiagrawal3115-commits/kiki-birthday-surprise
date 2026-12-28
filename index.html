@@ -28,10 +28,6 @@ body {
   padding: 45px 20px;
 }
 
-section {
-  margin-bottom: 50px;
-}
-
 h1 {
   color: #d7e5ff;
   font-size: 30px;
@@ -40,6 +36,14 @@ h1 {
 p {
   color: #d4ddf5;
   line-height: 1.7;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 input {
@@ -70,10 +74,6 @@ button:active {
   transform: scale(0.97);
 }
 
-.hidden {
-  display: none !important;
-}
-
 #error {
   color: #ffb6c1;
 }
@@ -82,11 +82,6 @@ button:active {
   font-size: 75px;
   cursor: pointer;
   margin: 25px auto;
-  transition: transform 0.3s;
-}
-
-.envelope:active {
-  transform: scale(1.15);
 }
 
 .letter {
@@ -97,7 +92,6 @@ button:active {
   margin: 25px auto;
   max-width: 500px;
   text-align: left;
-  box-shadow: 0 0 25px rgba(130, 159, 217, 0.15);
 }
 
 .letter h2 {
@@ -109,9 +103,113 @@ button:active {
   color: #ffb6d5;
 }
 
-#memories {
-  padding-bottom: 50px;
+/* BIRTHDAY CAKE */
+
+#cakeSection {
+  padding: 30px 10px;
+  margin-top: 45px;
 }
+
+.cake {
+  position: relative;
+  width: 230px;
+  height: 190px;
+  margin: 45px auto 25px;
+}
+
+.cake-top {
+  position: absolute;
+  top: 65px;
+  left: 10px;
+  width: 210px;
+  height: 48px;
+  background: #a9c5ff;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  top: 85px;
+  left: 10px;
+  width: 210px;
+  height: 85px;
+  background: linear-gradient(#7898d5, #354d88);
+  border-radius: 12px 12px 25px 25px;
+  box-shadow: 0 12px 20px #0008;
+  z-index: 1;
+}
+
+.cake-cream {
+  position: absolute;
+  top: 85px;
+  left: 10px;
+  width: 210px;
+  height: 22px;
+  background: #e4eaff;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.candle {
+  position: absolute;
+  top: 20px;
+  width: 10px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    45deg, #d9e7ff, #d9e7ff 5px, #7898d5 5px, #7898d5 9px
+  );
+  border-radius: 4px;
+  z-index: 4;
+}
+
+.candle.one {
+  left: 65px;
+}
+
+.candle.two {
+  left: 110px;
+}
+
+.candle.three {
+  left: 155px;
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: -2px;
+  width: 14px;
+  height: 19px;
+  background: #ffe38a;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 15px #ffcf70;
+  animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.65; }
+  to { opacity: 1; box-shadow: 0 0 24px #ffe38a; }
+}
+
+.cake-decoration {
+  position: absolute;
+  top: 115px;
+  left: 0;
+  width: 100%;
+  font-size: 23px;
+  z-index: 5;
+  letter-spacing: 8px;
+}
+
+.wish-message {
+  color: #d7e5ff;
+  font-size: 19px;
+  margin-top: 22px;
+}
+
+/* MEMORIES */
 
 .memory-card {
   background: rgba(35, 53, 96, 0.65);
@@ -131,10 +229,6 @@ button:active {
 .memory-card h2 {
   color: #d7e5ff;
   font-size: 20px;
-}
-
-.memory-card p {
-  color: #d4ddf5;
 }
 
 .stars {
@@ -158,6 +252,7 @@ button:active {
 <div class="container">
 
   <!-- PASSWORD SCREEN -->
+
   <section id="lockScreen">
     <h1>A Little World For Kiki 💙</h1>
     <p>A little universe made just for you...</p>
@@ -176,6 +271,7 @@ button:active {
   </section>
 
   <!-- BIRTHDAY WORLD -->
+
   <section id="birthdayWorld" class="hidden">
 
     <h1>A Little Something For You 💌</h1>
@@ -219,7 +315,47 @@ button:active {
 
   </section>
 
+  <!-- BIRTHDAY CAKE -->
+
+  <section id="cakeSection" class="hidden">
+
+    <h1>A Cake Just For You! 🎂</h1>
+    <p>A little blueberry sweetness for my birthday boy 🫐</p>
+
+    <div class="cake">
+
+      <div class="candle one">
+        <div class="flame"></div>
+      </div>
+
+      <div class="candle two">
+        <div class="flame"></div>
+      </div>
+
+      <div class="candle three">
+        <div class="flame"></div>
+      </div>
+
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
+      <div class="cake-cream"></div>
+
+      <div class="cake-decoration">
+        🫐 💙 🫐
+      </div>
+
+    </div>
+
+    <h2>Happy Birthday Kiki! 💙</h2>
+
+    <button onclick="makeWish()">Make a Wish ✨</button>
+
+    <p id="wishMessage" class="wish-message"></p>
+
+  </section>
+
   <!-- OUR LITTLE MEMORIES -->
+
   <section id="memories" class="hidden">
 
     <h1>Our Little Memories 🦋</h1>
@@ -260,12 +396,14 @@ button:active {
 </div>
 
 <script>
+
 function unlock() {
   const password = document.getElementById("password").value;
 
   if (password === "0310") {
     document.getElementById("lockScreen").classList.add("hidden");
     document.getElementById("birthdayWorld").classList.remove("hidden");
+    document.getElementById("cakeSection").classList.remove("hidden");
     document.getElementById("memories").classList.remove("hidden");
   } else {
     document.getElementById("error").textContent =
@@ -276,11 +414,13 @@ function unlock() {
 function openLetter() {
   document.getElementById("letter").classList.toggle("hidden");
 }
+
+function makeWish() {
+  document.getElementById("wishMessage").textContent =
+    "May all your beautiful wishes come true, Kiki! 💙✨";
+}
+
 </script>
 
 </body>
 </html>
-
-
- 
-    
