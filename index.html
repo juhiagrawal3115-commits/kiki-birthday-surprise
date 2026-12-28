@@ -14,7 +14,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #243b70, #080e25 65%);
+  background: radial-gradient(circle at top, #243b70, #080e25 70%);
   color: #eaf0ff;
   font-family: Georgia, serif;
   text-align: center;
@@ -76,6 +76,8 @@ section {
   padding: 20px 10px;
 }
 
+/* LETTER */
+
 .envelope {
   font-size: 65px;
   cursor: pointer;
@@ -93,6 +95,8 @@ section {
   max-width: 480px;
   box-shadow: 0 0 25px #9bbaff55;
 }
+
+/* BIRTHDAY CAKE */
 
 .cake {
   position: relative;
@@ -166,9 +170,7 @@ section {
 }
 
 @keyframes glow {
-  from {
-    opacity: 0.65;
-  }
+  from { opacity: 0.65; }
   to {
     opacity: 1;
     box-shadow: 0 0 24px #ffe38a;
@@ -185,11 +187,56 @@ section {
   letter-spacing: 8px;
 }
 
-.wish-message {
-  color: #d7e5ff;
-  font-size: 19px;
-  margin-top: 22px;
+/* BLUE ROSE BOUQUET */
+
+.bouquet {
+  position: relative;
+  width: 280px;
+  height: 250px;
+  margin: 25px auto;
 }
+
+.rose {
+  position: absolute;
+  font-size: 55px;
+  filter: hue-rotate(190deg) saturate(1.5);
+  animation: roseGlow 2s infinite alternate;
+}
+
+.rose1 { left: 35px; top: 65px; }
+.rose2 { left: 85px; top: 20px; }
+.rose3 { left: 135px; top: 65px; }
+.rose4 { left: 65px; top: 110px; }
+.rose5 { left: 115px; top: 110px; }
+
+.bouquet-wrap {
+  position: absolute;
+  top: 160px;
+  left: 115px;
+  font-size: 35px;
+}
+
+.bouquet-ribbon {
+  position: absolute;
+  bottom: 0;
+  left: 55px;
+  width: 170px;
+  padding: 9px;
+  background: #7898d5;
+  color: #08132e;
+  border-radius: 20px;
+}
+
+@keyframes roseGlow {
+  from {
+    filter: drop-shadow(0 0 3px #7898d5);
+  }
+  to {
+    filter: drop-shadow(0 0 13px #a9c5ff);
+  }
+}
+
+/* MEMORIES */
 
 .memory-card {
   background: #17264a;
@@ -200,6 +247,12 @@ section {
   box-shadow: 0 5px 18px #0004;
 }
 
+.wish-message {
+  color: #d7e5ff;
+  font-size: 19px;
+  margin-top: 22px;
+}
+
 footer {
   margin: 45px 0 20px;
   color: #9bbaff;
@@ -208,9 +261,11 @@ footer {
 </head>
 
 <body>
+
 <div class="container">
 
 <!-- PASSWORD SCREEN -->
+
 <div id="lockScreen">
   <h1>A Little World For Kiki 💙</h1>
   <p>A little universe made just for you...</p>
@@ -231,12 +286,14 @@ footer {
   <p id="error"></p>
 </div>
 
-<!-- BIRTHDAY WORLD -->
+<!-- BIRTHDAY WELCOME AND LETTER -->
+
 <div id="birthdayWorld" class="hidden">
+
   <h1>Happy Birthday Kiki! 💙</h1>
   <p>Today is all about you! 🫐✨</p>
 
-  <section id="letterSection">
+  <section>
     <h2>A Little Something For You 💌</h2>
 
     <div class="envelope" onclick="openLetter()">
@@ -246,6 +303,7 @@ footer {
     <p>Tap the letter to open it!</p>
 
     <div id="letter" class="letter hidden">
+
       <h2>Dear Kiki 💙</h2>
 
       <p>
@@ -268,11 +326,14 @@ footer {
 
       <p>With lots of wishes,</p>
       <p>Your Juju 💗</p>
+
     </div>
   </section>
+
 </div>
 
 <!-- BIRTHDAY CAKE -->
+
 <section id="cakeSection" class="hidden">
 
   <h1>A Cake Just For You! 🎂</h1>
@@ -309,9 +370,43 @@ footer {
   </button>
 
   <p id="wishMessage" class="wish-message"></p>
+
+</section>
+
+<!-- BLUE ROSE BOUQUET -->
+
+<section id="bouquetSection" class="hidden">
+
+  <h1>A Bouquet Just For You 🌹</h1>
+
+  <p>Every rose carries a little wish for you, Kiki 💙</p>
+
+  <div class="bouquet">
+
+    <div class="rose rose1">🌹</div>
+    <div class="rose rose2">🌹</div>
+    <div class="rose rose3">🌹</div>
+    <div class="rose rose4">🌹</div>
+    <div class="rose rose5">🌹</div>
+
+    <div class="bouquet-wrap">💙</div>
+
+    <div class="bouquet-ribbon">
+      For you, Kiki ❣️
+    </div>
+
+  </div>
+
+  <button onclick="openBouquet()">
+    Open Your Bouquet 🌹
+  </button>
+
+  <p id="bouquetMessage" class="wish-message"></p>
+
 </section>
 
 <!-- MEMORIES -->
+
 <section id="memories" class="hidden">
 
   <h1>Our Little Memories 🦋</h1>
@@ -350,17 +445,27 @@ footer {
 </div>
 
 <script>
+
 function unlock() {
   const password = document.getElementById("password").value;
 
   if (password === "0310") {
+
     document.getElementById("lockScreen").classList.add("hidden");
+
     document.getElementById("birthdayWorld").classList.remove("hidden");
+
     document.getElementById("cakeSection").classList.remove("hidden");
+
+    document.getElementById("bouquetSection").classList.remove("hidden");
+
     document.getElementById("memories").classList.remove("hidden");
+
   } else {
+
     document.getElementById("error").textContent =
       "Wrong secret code 💙";
+
   }
 }
 
@@ -372,6 +477,12 @@ function makeWish() {
   document.getElementById("wishMessage").textContent =
     "May all your beautiful wishes come true, Kiki! 💙✨";
 }
+
+function openBouquet() {
+  document.getElementById("bouquetMessage").textContent =
+    "Five blue roses, and five wishes for your happiness! 💙🌹";
+}
+
 </script>
 
 </body>
