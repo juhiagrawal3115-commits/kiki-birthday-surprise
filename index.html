@@ -15,110 +15,103 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: Georgia, serif;
-  color: #fff;
+  color: white;
   background: radial-gradient(circle at top, #172b59, #050817 75%);
   text-align: center;
   overflow-x: hidden;
 }
 
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(#9ecbff 1px, transparent 1px);
-  background-size: 65px 65px, 95px 95px;
-  background-position: 0 0, 30px 40px;
-  opacity: .55;
-  animation: twinkle 4s infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .25; }
-  to { opacity: .7; }
-}
-
 .container {
-  position: relative;
-  z-index: 1;
-  width: 90%;
-  max-width: 600px;
+  width: 100%;
+  max-width: 750px;
   margin: auto;
-  padding: 90px 10px 50px;
+  padding: 45px 20px;
+}
+
+section {
+  margin-bottom: 50px;
 }
 
 h1 {
-  font-size: 2.2rem;
   color: #d7e5ff;
+  font-size: 30px;
 }
 
 p {
-  line-height: 1.8;
+  color: #d4ddf5;
+  line-height: 1.7;
 }
 
 input {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  margin: 25px auto 15px;
   padding: 13px;
-  width: 190px;
-  border: 1px solid #8ba9e8;
-  border-radius: 25px;
+  border-radius: 10px;
+  border: 1px solid #829fd9;
+  background: #101a35;
+  color: white;
   text-align: center;
   font-size: 18px;
-  background: #101d3b;
-  color: white;
-  outline: none;
 }
 
 button {
-  display: block;
-  margin: 20px auto;
-  padding: 13px 25px;
-  border: 1px solid #a9c4ff;
-  border-radius: 30px;
-  background: #263e70;
+  padding: 13px 24px;
+  border: 1px solid #a9c5ff;
+  border-radius: 25px;
+  background: #263e72;
   color: white;
   font-size: 15px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #38558e;
+button:active {
+  transform: scale(0.97);
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+#error {
+  color: #ffb6c1;
 }
 
 .envelope {
   font-size: 75px;
   cursor: pointer;
-  margin: 30px 0;
-  animation: float 2s infinite ease-in-out;
+  margin: 25px auto;
+  transition: transform 0.3s;
 }
 
-@keyframes float {
-  50% { transform: translateY(-10px); }
+.envelope:active {
+  transform: scale(1.15);
 }
 
 .letter {
-  padding: 25px;
-  margin-top: 25px;
+  background: rgba(35, 53, 96, 0.75);
   border: 1px solid #829fd9;
   border-radius: 18px;
-  background: rgba(20, 36, 75, .8);
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 500px;
   text-align: left;
-  line-height: 1.9;
+  box-shadow: 0 0 25px rgba(130, 159, 217, 0.15);
 }
 
 .letter h2 {
   text-align: center;
   color: #d7e5ff;
 }
-  #memories {
-  display: none;
-  margin-top: 65px;
+
+.letter strong {
+  color: #ffb6d5;
+}
+
+#memories {
   padding-bottom: 50px;
-  }
+}
 
 .memory-card {
   background: rgba(35, 53, 96, 0.65);
@@ -142,6 +135,18 @@ button:hover {
 
 .memory-card p {
   color: #d4ddf5;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#9bbcff 1px, transparent 1px);
+  background-size: 75px 75px, 110px 110px;
+  opacity: 0.35;
 }
 </style>
 </head>
@@ -215,7 +220,7 @@ button:hover {
   </section>
 
   <!-- OUR LITTLE MEMORIES -->
-  <section id="memories">
+  <section id="memories" class="hidden">
 
     <h1>Our Little Memories 🦋</h1>
     <p>Five little pieces of a world that means so much...</p>
@@ -253,6 +258,7 @@ button:hover {
   </section>
 
 </div>
+
 <script>
 function unlock() {
   const password = document.getElementById("password").value;
@@ -260,9 +266,10 @@ function unlock() {
   if (password === "0310") {
     document.getElementById("lockScreen").classList.add("hidden");
     document.getElementById("birthdayWorld").classList.remove("hidden");
-    document.getElementById("memories").style.display = "block";
+    document.getElementById("memories").classList.remove("hidden");
   } else {
-    document.getElementById("error").textContent = "Wrong secret code 💙";
+    document.getElementById("error").textContent =
+      "Wrong secret code 💙";
   }
 }
 
@@ -270,12 +277,10 @@ function openLetter() {
   document.getElementById("letter").classList.toggle("hidden");
 }
 </script>
+
 </body>
 </html>
-  
 
 
-
-  
-
+ 
     
