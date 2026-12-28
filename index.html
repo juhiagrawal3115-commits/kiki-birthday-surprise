@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,6 +27,7 @@ body {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 0;
 }
 
 .star {
@@ -35,8 +37,8 @@ body {
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: .2; transform: scale(.8); }
-  50% { opacity: 1; transform: scale(1.3); }
+  0%,100% {opacity:.2; transform:scale(.8);}
+  50% {opacity:1; transform:scale(1.3);}
 }
 
 .container {
@@ -46,7 +48,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px 20px;
+  padding: 40px 20px;
   position: relative;
   z-index: 1;
 }
@@ -77,65 +79,107 @@ h1 {
 
 .heart {
   font-size: 35px;
-  margin-bottom: 20px;
   animation: pulse 2s infinite;
+  margin-bottom: 20px;
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.15); }
+  50% {transform:scale(1.15);}
 }
 
 button {
-  background: linear-gradient(135deg, #d9e5ff, #8faee8);
+  background: linear-gradient(135deg,#d9e5ff,#8faee8);
   color: #08152f;
   border: none;
   border-radius: 30px;
-  padding: 15px 28px;
+  padding: 15px 25px;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   box-shadow: 0 0 25px #8faee866;
-  transition: .3s;
+  margin: 8px;
 }
 
-button:active {
-  transform: scale(.96);
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 70px 20px;
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
 }
 
-#surprise {
-  display: none;
-  margin-top: 35px;
-  max-width: 340px;
-  padding: 25px;
-  border: 1px solid #7895c8;
-  border-radius: 18px;
-  background: #132747cc;
-  animation: appear 1s ease;
-}
-
-#surprise h2 {
+.section h2 {
   color: #d8e5ff;
-  margin-bottom: 15px;
+  font-size: 30px;
+  font-weight: normal;
+  margin-bottom: 18px;
 }
 
-#surprise p {
+.section p {
   font-family: Arial, sans-serif;
-  font-size: 14px;
+  color: #c7d5ee;
   line-height: 1.8;
-  color: #d2def5;
+  font-size: 14px;
+}
+
+.envelope {
+  width: 190px;
+  height: 125px;
+  background: #243e68;
+  border: 1px solid #a8c4f5;
+  border-radius: 5px;
+  margin: 35px auto 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  box-shadow: 0 0 30px #7a9bdb40;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.envelope:active {
+  transform: scale(.95);
+}
+
+.letter {
+  display: none;
+  background: #e8e7e0;
+  color: #192b49;
+  padding: 28px 22px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 15px;
+  margin: 25px auto;
+  box-shadow: 0 0 30px #0005;
+  animation: appear .8s ease;
+}
+
+.letter h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.letter p {
+  color: #263957;
+  margin-bottom: 15px;
+  font-family: Georgia, serif;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
 }
 
 .footer {
-  margin-top: 45px;
   font-family: Arial, sans-serif;
   font-size: 11px;
   color: #8199c2;
   letter-spacing: 2px;
+  margin-top: 40px;
 }
 </style>
 </head>
@@ -147,7 +191,6 @@ button:active {
 <main class="container">
 
   <div class="eyebrow">A SPECIAL LITTLE SURPRISE</div>
-
   <div class="heart">💙</div>
 
   <h1>A Little World<br>For Kiki</h1>
@@ -156,50 +199,96 @@ button:active {
     A little universe made just for you..
   </p>
 
-  <button onclick="openSurprise()">
+  <button onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">
     Enter Your Little World ✨
   </button>
 
-  <section id="surprise">
-    <h2>Hey, Kikudi! ❣️</h2>
-    <p>
-      Welcome to your little universe.
-      Every star here holds a little wish,
-      every page has a surprise,
-      and this whole world is made
-      especially for you.
-    </p>
-    <p style="margin-top:15px">
-      Your birthday adventure begins here! 💙
-    </p>
-  </section>
-
-  <div class="footer">
-    MADE WITH LOVE · JUST FOR YOU
-  </div>
+  <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
 
 </main>
+
+<section class="section" id="letterSection">
+
+  <h2>A Little Something For You 💌</h2>
+
+  <p>
+    Hey, birthday boy! I have a thousand things to tell you...
+  </p>
+
+  <div class="envelope" onclick="openLetter()">
+    💌
+  </div>
+
+  <p>Tap the envelope to open your letter ✨</p>
+
+  <div class="letter" id="letter">
+
+    <h3>Hey, Kiki! ❣️</h3>
+
+    <p>
+      First of all, HAPPY BIRTHDAYYYYY!
+    </p>
+
+    <p>
+      I hope your day is filled with happiness,
+      laughter, surprises and all the little things
+      that make you smile.
+    </p>
+
+    <p>
+      I have so many things to say, so many silly
+      conversations to remember and so many wishes
+      for your coming years.
+    </p>
+
+    <p>
+      Thank you for all the laughs, the random talks,
+      the cute moments and even our silly arguments.
+      Every little moment has its own place in
+      this collection of memories.
+    </p>
+
+    <p>
+      Keep smiling, keep growing and never stop
+      being the wonderful person you are.
+    </p>
+
+    <p>
+      Here's to more birthdays, more memories
+      and countless reasons to celebrate you! 💙
+    </p>
+
+    <p style="text-align:right; margin-top:25px;">
+      With lots of love,<br>
+      Your Juju ❣️
+    </p>
+
+  </div>
+
+</section>
 
 <script>
 const starBox = document.getElementById("stars");
 
-for (let i = 0; i < 45; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.textContent = "✦";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.fontSize = (8 + Math.random() * 12) + "px";
-  star.style.animationDelay = Math.random() * 3 + "s";
+for(let i=0;i<45;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.textContent="✦";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.fontSize=(8+Math.random()*12)+"px";
+  star.style.animationDelay=Math.random()*3+"s";
   starBox.appendChild(star);
 }
 
-function openSurprise() {
-  const surprise = document.getElementById("surprise");
-  surprise.style.display = "block";
-  surprise.scrollIntoView({ behavior: "smooth", block: "center" });
+function openLetter(){
+  const letter=document.getElementById("letter");
+  letter.style.display="block";
+  letter.scrollIntoView({behavior:"smooth",block:"center"});
 }
 </script>
 
 </body>
 </html>
+
+  
