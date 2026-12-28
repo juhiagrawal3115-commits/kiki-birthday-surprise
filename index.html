@@ -14,100 +14,84 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background: radial-gradient(circle at top, #243b70, #080e25 65%);
+  color: #eaf0ff;
   font-family: Georgia, serif;
-  color: white;
-  background: radial-gradient(circle at top, #172b59, #050817 75%);
   text-align: center;
-  overflow-x: hidden;
+  padding: 25px 15px;
 }
 
 .container {
-  width: 100%;
-  max-width: 750px;
+  max-width: 650px;
   margin: auto;
-  padding: 45px 20px;
-}
-
-h1 {
-  color: #d7e5ff;
-  font-size: 30px;
-}
-
-p {
-  color: #d4ddf5;
-  line-height: 1.7;
-}
-
-section {
-  margin-bottom: 50px;
 }
 
 .hidden {
   display: none !important;
 }
 
-input {
-  display: block;
-  width: 230px;
-  max-width: 100%;
-  margin: 25px auto 15px;
-  padding: 13px;
-  border-radius: 10px;
-  border: 1px solid #829fd9;
-  background: #101a35;
-  color: white;
-  text-align: center;
-  font-size: 18px;
+h1 {
+  color: #c5d8ff;
+  font-size: 29px;
 }
 
-button {
-  padding: 13px 24px;
-  border: 1px solid #a9c5ff;
-  border-radius: 25px;
-  background: #263e72;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-#error {
-  color: #ffb6c1;
-}
-
-.envelope {
-  font-size: 75px;
-  cursor: pointer;
-  margin: 25px auto;
-}
-
-.letter {
-  background: rgba(35, 53, 96, 0.75);
-  border: 1px solid #829fd9;
-  border-radius: 18px;
-  padding: 25px;
-  margin: 25px auto;
-  max-width: 500px;
-  text-align: left;
-}
-
-.letter h2 {
-  text-align: center;
+h2 {
   color: #d7e5ff;
 }
 
-.letter strong {
-  color: #ffb6d5;
+p {
+  line-height: 1.7;
 }
 
-/* BIRTHDAY CAKE */
+button {
+  background: #7898d5;
+  color: #08132e;
+  border: none;
+  padding: 13px 23px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 12px;
+}
 
-#cakeSection {
-  padding: 30px 10px;
-  margin-top: 45px;
+input {
+  padding: 13px;
+  border-radius: 20px;
+  border: 1px solid #9bbaff;
+  background: #101d3b;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+  width: 80%;
+  max-width: 250px;
+  margin: 15px;
+}
+
+#error {
+  color: #ffb8c7;
+}
+
+section {
+  margin-top: 35px;
+  padding: 20px 10px;
+}
+
+.envelope {
+  font-size: 65px;
+  cursor: pointer;
+  margin: 20px;
+}
+
+.letter {
+  background: #e5eaff;
+  color: #26375e;
+  padding: 25px;
+  border-radius: 15px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 20px auto;
+  max-width: 480px;
+  box-shadow: 0 0 25px #9bbaff55;
 }
 
 .cake {
@@ -157,23 +141,16 @@ button:active {
   width: 10px;
   height: 48px;
   background: repeating-linear-gradient(
-    45deg, #d9e7ff, #d9e7ff 5px, #7898d5 5px, #7898d5 9px
+    45deg, #d9e7ff, #d9e7ff 5px,
+    #7898d5 5px, #7898d5 9px
   );
   border-radius: 4px;
   z-index: 4;
 }
 
-.candle.one {
-  left: 65px;
-}
-
-.candle.two {
-  left: 110px;
-}
-
-.candle.three {
-  left: 155px;
-}
+.candle.one { left: 65px; }
+.candle.two { left: 110px; }
+.candle.three { left: 155px; }
 
 .flame {
   position: absolute;
@@ -189,8 +166,13 @@ button:active {
 }
 
 @keyframes glow {
-  from { opacity: 0.65; }
-  to { opacity: 1; box-shadow: 0 0 24px #ffe38a; }
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 24px #ffe38a;
+  }
 }
 
 .cake-decoration {
@@ -209,194 +191,165 @@ button:active {
   margin-top: 22px;
 }
 
-/* MEMORIES */
-
 .memory-card {
-  background: rgba(35, 53, 96, 0.65);
-  border: 1px solid #829fd9;
-  border-radius: 18px;
-  padding: 22px;
-  margin: 22px auto;
-  max-width: 480px;
-  box-shadow: 0 0 20px rgba(130, 159, 217, 0.12);
+  background: #17264a;
+  border: 1px solid #536fa8;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 18px 5px;
+  box-shadow: 0 5px 18px #0004;
 }
 
-.memory-icon {
-  font-size: 42px;
-  margin-bottom: 10px;
-}
-
-.memory-card h2 {
-  color: #d7e5ff;
-  font-size: 20px;
-}
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(#9bbcff 1px, transparent 1px);
-  background-size: 75px 75px, 110px 110px;
-  opacity: 0.35;
+footer {
+  margin: 45px 0 20px;
+  color: #9bbaff;
 }
 </style>
 </head>
 
 <body>
-
-<div class="stars"></div>
-
 <div class="container">
 
-  <!-- PASSWORD SCREEN -->
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h1>A Little World For Kiki 💙</h1>
+  <p>A little universe made just for you...</p>
+  <p>Enter our secret code ✨</p>
 
-  <section id="lockScreen">
-    <h1>A Little World For Kiki 💙</h1>
-    <p>A little universe made just for you...</p>
-    <p>But first, a little secret needs to be unlocked. 🔐</p>
+  <input
+    type="password"
+    id="password"
+    placeholder="Secret code"
+  >
 
-    <input
-      type="password"
-      id="password"
-      placeholder="Enter the secret code"
-      maxlength="4"
-      inputmode="numeric"
-    >
+  <br>
 
-    <button onclick="unlock()">Unlock Your World ✨</button>
-    <p id="error"></p>
-  </section>
+  <button onclick="unlock()">
+    Unlock Your World ✨
+  </button>
 
-  <!-- BIRTHDAY WORLD -->
+  <p id="error"></p>
+</div>
 
-  <section id="birthdayWorld" class="hidden">
+<!-- BIRTHDAY WORLD -->
+<div id="birthdayWorld" class="hidden">
+  <h1>Happy Birthday Kiki! 💙</h1>
+  <p>Today is all about you! 🫐✨</p>
 
-    <h1>A Little Something For You 💌</h1>
-    <p>Some words, specially saved for you...</p>
+  <section id="letterSection">
+    <h2>A Little Something For You 💌</h2>
 
-    <div class="envelope" onclick="openLetter()">💌</div>
+    <div class="envelope" onclick="openLetter()">
+      💌
+    </div>
 
-    <p>Tap the little envelope to open your letter.</p>
+    <p>Tap the letter to open it!</p>
 
     <div id="letter" class="letter hidden">
-      <h2>To My Kiki 💙</h2>
-
-      <p>Hey Kiki,</p>
+      <h2>Dear Kiki 💙</h2>
 
       <p>
-        If you're reading this, it means you've finally entered
-        your little world. A tiny corner of the internet made
-        with lots of love and a little bit of craziness.
+        Happy Birthday! ✨
+        I hope your day is filled with happiness,
+        laughter and beautiful surprises.
       </p>
 
       <p>
-        I wanted to make something different for you.
-        Something you could open and revisit whenever you want.
-        Every little detail here has a reason behind it.
+        Thank you for being such a special part
+        of my life. May this new year bring you
+        endless reasons to smile and achieve
+        everything you dream of.
       </p>
 
       <p>
-        Thank you for being a special part of my life.
-        I hope life brings you endless happiness, beautiful
-        memories and all the success you deserve.
+        Keep shining and never stop being you.
+        Here's to many more beautiful memories!
       </p>
 
-      <p>
-        No matter how many miles are between us,
-        I'm glad we have our little world. ✨
-      </p>
-
-      <p>With lots of love,</p>
-      <p><strong>Your Juju 💗</strong></p>
+      <p>With lots of wishes,</p>
+      <p>Your Juju 💗</p>
     </div>
-
   </section>
+</div>
 
-  <!-- BIRTHDAY CAKE -->
+<!-- BIRTHDAY CAKE -->
+<section id="cakeSection" class="hidden">
 
-  <section id="cakeSection" class="hidden">
+  <h1>A Cake Just For You! 🎂</h1>
+  <p>A little blueberry sweetness for my birthday boy 🫐</p>
 
-    <h1>A Cake Just For You! 🎂</h1>
-    <p>A little blueberry sweetness for my birthday boy 🫐</p>
+  <div class="cake">
 
-    <div class="cake">
-
-      <div class="candle one">
-        <div class="flame"></div>
-      </div>
-
-      <div class="candle two">
-        <div class="flame"></div>
-      </div>
-
-      <div class="candle three">
-        <div class="flame"></div>
-      </div>
-
-      <div class="cake-top"></div>
-      <div class="cake-body"></div>
-      <div class="cake-cream"></div>
-
-      <div class="cake-decoration">
-        🫐 💙 🫐
-      </div>
-
+    <div class="candle one">
+      <div class="flame"></div>
     </div>
 
-    <h2>Happy Birthday Kiki! 💙</h2>
-
-    <button onclick="makeWish()">Make a Wish ✨</button>
-
-    <p id="wishMessage" class="wish-message"></p>
-
-  </section>
-
-  <!-- OUR LITTLE MEMORIES -->
-
-  <section id="memories" class="hidden">
-
-    <h1>Our Little Memories 🦋</h1>
-    <p>Five little pieces of a world that means so much...</p>
-
-    <div class="memory-card">
-      <div class="memory-icon">💐</div>
-      <h2>A Little Blue Happiness</h2>
-      <p>Some little things have a way of making ordinary days beautiful.</p>
+    <div class="candle two">
+      <div class="flame"></div>
     </div>
 
-    <div class="memory-card">
-      <div class="memory-icon">💬</div>
-      <h2>Our Silly Conversations</h2>
-      <p>Random talks, endless teasing and conversations that never get boring.</p>
+    <div class="candle three">
+      <div class="flame"></div>
     </div>
 
-    <div class="memory-card">
-      <div class="memory-icon">✨</div>
-      <h2>Little Surprises</h2>
-      <p>Because even the smallest surprises can become unforgettable memories.</p>
+    <div class="cake-top"></div>
+    <div class="cake-body"></div>
+    <div class="cake-cream"></div>
+
+    <div class="cake-decoration">
+      🫐 💙 🫐
     </div>
 
-    <div class="memory-card">
-      <div class="memory-icon">💌</div>
-      <h2>A Question and a Promise</h2>
-      <p>Some words stay close to the heart, long after they're spoken.</p>
-    </div>
+  </div>
 
-    <div class="memory-card">
-      <div class="memory-icon">🦋</div>
-      <h2>More Than Words</h2>
-      <p>Some memories don't need perfect words. They just need to be remembered.</p>
-    </div>
+  <h2>Happy Birthday Kiki! 💙</h2>
 
-  </section>
+  <button onclick="makeWish()">
+    Make a Wish ✨
+  </button>
+
+  <p id="wishMessage" class="wish-message"></p>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="hidden">
+
+  <h1>Our Little Memories 🦋</h1>
+
+  <div class="memory-card">
+    <h2>💐 A Little Blue Happiness</h2>
+    <p>Some little moments become beautiful memories.</p>
+  </div>
+
+  <div class="memory-card">
+    <h2>💬 Our Silly Conversations</h2>
+    <p>All those random talks and endless laughter!</p>
+  </div>
+
+  <div class="memory-card">
+    <h2>✨ Little Surprises</h2>
+    <p>It's always the little things that matter.</p>
+  </div>
+
+  <div class="memory-card">
+    <h2>💌 A Question and a Promise</h2>
+    <p>May we always keep making beautiful memories.</p>
+  </div>
+
+  <div class="memory-card">
+    <h2>🦋 More Than Words</h2>
+    <p>Some feelings are simply too special for words.</p>
+  </div>
+
+</section>
+
+<footer>
+  Made with lots of wishes 💙✨
+</footer>
 
 </div>
 
 <script>
-
 function unlock() {
   const password = document.getElementById("password").value;
 
@@ -419,7 +372,6 @@ function makeWish() {
   document.getElementById("wishMessage").textContent =
     "May all your beautiful wishes come true, Kiki! 💙✨";
 }
-
 </script>
 
 </body>
