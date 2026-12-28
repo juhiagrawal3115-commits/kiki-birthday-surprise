@@ -114,6 +114,34 @@ button:hover {
   text-align: center;
   color: #d7e5ff;
 }
+  #memories {
+  margin-top: 65px;
+  padding-bottom: 50px;
+}
+
+.memory-card {
+  background: rgba(35, 53, 96, 0.65);
+  border: 1px solid #829fd9;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 22px auto;
+  max-width: 480px;
+  box-shadow: 0 0 20px rgba(130, 159, 217, 0.12);
+}
+
+.memory-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.memory-card h2 {
+  color: #d7e5ff;
+  font-size: 20px;
+}
+
+.memory-card p {
+  color: #d4ddf5;
+}
 </style>
 </head>
 
@@ -185,29 +213,47 @@ button:hover {
 
   </section>
 
+  <!-- OUR LITTLE MEMORIES -->
+  <section id="memories">
+
+    <h1>Our Little Memories 🦋</h1>
+    <p>Five little pieces of a world that means so much...</p>
+
+    <div class="memory-card">
+      <div class="memory-icon">💐</div>
+      <h2>A Little Blue Happiness</h2>
+      <p>Some little things have a way of making ordinary days beautiful.</p>
+    </div>
+
+    <div class="memory-card">
+      <div class="memory-icon">💬</div>
+      <h2>Our Silly Conversations</h2>
+      <p>Random talks, endless teasing and conversations that never get boring.</p>
+    </div>
+
+    <div class="memory-card">
+      <div class="memory-icon">✨</div>
+      <h2>Little Surprises</h2>
+      <p>Because even the smallest surprises can become unforgettable memories.</p>
+    </div>
+
+    <div class="memory-card">
+      <div class="memory-icon">💌</div>
+      <h2>A Question and a Promise</h2>
+      <p>Some words stay close to the heart, long after they're spoken.</p>
+    </div>
+
+    <div class="memory-card">
+      <div class="memory-icon">🦋</div>
+      <h2>More Than Words</h2>
+      <p>Some memories don't need perfect words. They just need to be remembered.</p>
+    </div>
+
+  </section>
+
 </div>
 
 <script>
-function unlock() {
-  const entered = document.getElementById("password").value;
-  const error = document.getElementById("error");
-
-  if (entered === "0310") {
-    document.getElementById("lockScreen").classList.add("hidden");
-    document.getElementById("birthdayWorld").classList.remove("hidden");
-  } else {
-    error.textContent = "Oops! That's not the secret code. Try again 💙";
-  }
-}
-
-function openLetter() {
-  document.getElementById("letter").classList.toggle("hidden");
-}
-</script>
-
-</body>
-</html>
-
 
 
 
